@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIVO | LUXURY E-COMMERCE</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Tajawal', 'Poppins', sans-serif; background: #0B1120; color: #e2e8f0; transition: 0.3s; }
+
+.header-container { background: #0F172A; padding: 15px 20px 10px; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 20px rgba(0,0,0,0.3); border-bottom: 1px solid #D4AF37; }
+.top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+
+.actions { display: flex; align-items: center; gap: 15px; }
+.cart-icon { position: relative; cursor: pointer; font-size: 24px; color: #D4AF37; }
+.cart-count { position: absolute; top: -8px; left: -8px; background: #D4AF37; color: #0F172A; font-size: 10px; width: 18px; height: 18px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-weight: bold; }
+.lang-btn { background: #1E293B; border: 1px solid #334155; padding: 8px 12px; border-radius: 20px; cursor: pointer; font-size: 13px; font-weight: 600; color: #D4AF37; display: flex; align-items: center; gap: 5px; font-family: inherit; }
+
+.logo { display: flex; align-items: center; gap: 8px; flex-direction: row-reverse; }
+.logo-icon { width: 38px; height: 38px; }
+.logo-text { display: flex; flex-direction: column; line-height: 1.1; margin-right: 2px; }
+.logo-text h1 { font-size: 22px; font-weight: 800; color: #D4AF37; letter-spacing: 1px; margin: 0; font-family: 'Playfair Display', serif; }
+.logo-text span { font-size: 7px; color: #94a3b8; font-weight: 600; letter-spacing: 2px; font-family: 'Poppins', sans-serif; margin-top: 2px; }
+
+.search-bar { background: #1E293B; border: 1px solid #334155; border-radius: 30px; padding: 12px 20px; display: flex; align-items: center; gap: 10px; }
+.search-bar svg { width: 18px; height: 18px; fill: #D4AF37; }
+.search-bar input { border: none; background: none; outline: none; width: 100%; font-family: inherit; font-size: 15px; color: #fff; }
+.search-bar input::placeholder { color: #64748b; }
+
+.mode-switcher { display: flex; background: #1E293B; border-radius: 12px; padding: 4px; margin: 15px 20px 0; }
+.mode-btn { flex: 1; background: none; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 700; color: #94a3b8; transition: 0.2s; }
+.mode-btn.active { background: #D4AF37; color: #0F172A; box-shadow: 0 2px 10px rgba(212, 175, 55, 0.3); }
+
+.categories { display: flex; gap: 10px; overflow-x: auto; padding: 15px 20px 5px; background: #0F172A; -webkit-overflow-scrolling: touch; }
+.categories::-webkit-scrollbar { display: none; }
+.cat-btn { background: #1E293B; border: 1px solid #334155; padding: 8px 18px; border-radius: 20px; white-space: nowrap; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 500; color: #cbd5e1; }
+.cat-btn.active { background: #D4AF37; color: #0F172A; border-color: #D4AF37; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 15px 20px 100px; max-width: 600px; margin: 0 auto; }
+.product-card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+.product-img { width: 100%; height: 160px; object-fit: cover; background: #f9f9f9; }
+.product-info { padding: 12px; text-align: right; }
+.product-info h3 { font-size: 14px; margin-bottom: 5px; font-weight: 700; color: #0F172A; }
+.product-info .price { color: #0F172A; font-weight: 800; font-size: 16px; margin-bottom: 8px; }
+.product-info .unit { font-size: 12px; color: #64748b; font-weight: 500; }
+.product-info .sales { font-size: 11px; color: #64748b; margin-bottom: 10px; }
+.btn-group { display: flex; gap: 8px; }
+.add-cart-btn { flex: 1; background: #0F172A; color: #D4AF37; border: none; padding: 8px; border-radius: 8px; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 12px; }
+/* تم تغيير لون الزر الخارجي ليكون ذهبياً ولا يظهر أي هوية أخرى */
+.external-btn { flex: 1; background: #D4AF37; color: #0F172A; border: none; padding: 8px; border-radius: 8px; font-weight: 700; cursor: pointer; font-family: inherit; font-size: 12px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 4px; }
+
+.checkout-bar { position: fixed; bottom: 0; left: 0; width: 100%; background: #0F172A; border-top: 1px solid #D4AF37; display: none; justify-content: space-between; align-items: center; padding: 15px 20px; box-shadow: 0 -4px 20px rgba(0,0,0,0.3); z-index: 999; }
+.checkout-bar .total-info { text-align: right; }
+.checkout-bar .label { font-size: 12px; color: #94a3b8; }
+.checkout-bar .amount { font-size: 20px; font-weight: 800; color: #D4AF37; }
+.checkout-btn { background: #D4AF37; color: #0F172A; border: none; padding: 12px 25px; border-radius: 12px; font-weight: 700; font-family: inherit; font-size: 16px; cursor: pointer; }
+
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1000; display: none; justify-content: center; align-items: flex-end; }
+.modal-overlay.active { display: flex; }
+.lang-modal { background: #1E293B; border: 1px solid #334155; width: 100%; max-width: 500px; border-radius: 20px 20px 0 0; padding: 20px; max-height: 80vh; overflow-y: auto; animation: slideUp 0.3s ease; }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #334155; }
+.modal-header h3 { font-size: 18px; font-weight: 700; color: #D4AF37; }
+.close-modal { background: #334155; color: #fff; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 16px; }
+.lang-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.lang-item { display: flex; align-items: center; gap: 10px; padding: 12px; border-radius: 12px; cursor: pointer; border: 1px solid #334155; color: #e2e8f0; }
+.lang-item.active { background: #D4AF37; color: #0F172A; border-color: #D4AF37; }
+.lang-item .flag { font-size: 20px; }
+.lang-item .name { font-size: 14px; font-weight: 600; }
+.toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); background: #D4AF37; color: #0F172A; padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: bold; display: none; z-index: 1001; }
+</style>
+</head>
+<body>
+
+<div class="header-container">
+    <div class="top-row">
+        <div class="actions">
+            <button class="lang-btn" onclick="openLangModal()">🌐 <span id="current-lang-name">العربية</span></button>
+            <div class="cart-icon">🛒<div class="cart-count" id="cart-count">0</div></div>
+        </div>
+        
+        <div class="logo">
+            <svg class="logo-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 5 L20 15 V40 C20 60 32 75 50 80 C68 75 80 60 80 40 V15 Z" fill="none" stroke="#D4AF37" stroke-width="4"/>
+                <path d="M30 30 L40 38 L50 25 L60 38 L70 30 L65 48 L35 48 Z" fill="#D4AF37"/>
+            </svg>
+            <div class="logo-text">
+                <h1>RIVO</h1>
+                <span>LUXURY E-COMMERCE</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="search-bar">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="text" id="search-input" placeholder="ابحث عن منتجات فاخرة...">
+    </div>
+    
+    <div class="mode-switcher">
+        <button class="mode-btn active" onclick="switchMode('retail', this)" id="retail-mode-btn">🛒 تجزئة</button>
+        <button class="mode-btn" onclick="switchMode('wholesale', this)" id="wholesale-mode-btn">📦 جملة</button>
+    </div>
+</div>
+
+<div class="categories">
+    <button class="cat-btn active" onclick="filterCategory('all', this)" data-key="all">الكل</button>
+    <button class="cat-btn" onclick="filterCategory('food', this)" data-key="food">أطعمة</button>
+    <button class="cat-btn" onclick="filterCategory('build', this)" data-key="build">بناء</button>
+    <button class="cat-btn" onclick="filterCategory('beauty', this)" data-key="beauty">تجميل</button>
+    <button class="cat-btn" onclick="filterCategory('cloth', this)" data-key="cloth">ملابس</button>
+</div>
+
+<div class="grid" id="product-grid"></div>
+
+<div class="modal-overlay" id="lang-modal" onclick="closeLangModal(event)">
+    <div class="lang-modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3 id="modal-title">اختر اللغة</h3>
+            <button class="close-modal" onclick="closeLangModal()">✕</button>
+        </div>
+        <div class="lang-list" id="lang-list-container"></div>
+    </div>
+</div>
+
+<div class="checkout-bar" id="checkout-bar">
+    <div class="total-info">
+        <span class="label" id="total-label">الإجمالي (<span id="total-items">0</span> منتجات)</span>
+        <span class="amount">$<span id="total-price">0.00</span></span>
+    </div>
+    <button class="checkout-btn" onclick="goToCheckout()" id="checkout-btn">إتمام الشراء</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let currentLang = 'ar';
+let currentMode = 'retail';
+
+const availableLangs = [
+    { code: 'ar', name: 'العربية', flag: '🇸🇦', dir: 'rtl', font: "'Tajawal', sans-serif" },
+    { code: 'en', name: 'English', flag: '🇬🇧', dir: 'ltr', font: "'Poppins', sans-serif" },
+    { code: 'fr', name: 'Français', flag: '🇫🇷', dir: 'ltr', font: "'Poppins', sans-serif" },
+    { code: 'sw', name: 'Kiswahili', flag: '🇰🇪', dir: 'ltr', font: "'Poppins', sans-serif" },
+    { code: 'ha', name: 'Hausa', flag: '🇳🇬', dir: 'ltr', font: "'Poppins', sans-serif" },
+    { code: 'am', name: 'አማርኛ', flag: '🇪🇹', dir: 'ltr', font: "'Poppins', sans-serif" },
+    { code: 'yo', name: 'Yorùbá', flag: '🇳🇬', dir: 'ltr', font: "'Poppins', sans-serif" },
+    { code: 'zu', name: 'isiZulu', flag: '🇿🇦', dir: 'ltr', font: "'Poppins', sans-serif" },
+    { code: 'pt', name: 'Português', flag: '🇵🇹', dir: 'ltr', font: "'Poppins', sans-serif" },
+    { code: 'es', name: 'Español', flag: '🇪🇸', dir: 'ltr', font: "'Poppins', sans-serif" },
+    { code: 'zh', name: '中文', flag: '🇨🇳', dir: 'ltr', font: "'Poppins', sans-serif" },
+    { code: 'ru', name: 'Русский', flag: '🇷🇺', dir: 'ltr', font: "'Poppins', sans-serif" },
+    { code: 'de', name: 'Deutsch', flag: '🇩🇪', dir: 'ltr', font: "'Poppins', sans-serif" },
+    { code: 'tr', name: 'Türkçe', flag: '🇹🇷', dir: 'ltr', font: "'Poppins', sans-serif" },
+    { code: 'hi', name: 'हिन्दी', flag: '🇮🇳', dir: 'ltr', font: "'Poppins', sans-serif" },
+    { code: 'fa', name: 'فارسی', flag: '🇮🇷', dir: 'rtl', font: "'Tajawal', sans-serif" },
+    { code: 'ur', name: 'اردو', flag: '🇵🇰', dir: 'rtl', font: "'Tajawal', sans-serif" },
+    { code: 'id', name: 'Indonesia', flag: '🇮🇩', dir: 'ltr', font: "'Poppins', sans-serif" }
+];
+
+// تم تغيير أسماء الأزرار لتكون محايدة وتخدم متجر RIVO فقط
+const translations = {
+    ar: { search: 'ابحث عن منتجات فاخرة...', all: 'الكل', food: 'أطعمة', build: 'بناء', beauty: 'تجميل', cloth: 'ملابس', add_cart: 'السلة', checkout: 'إتمام الشراء', total_label: 'الإجمالي', items: 'منتجات', toast_added: '✓ تم إضافة: ', sales: 'مبيعات', choose_lang: 'اختر اللغة', retail_btn: '🛒 تجزئة', wholesale_btn: '📦 جملة', buy_retail: 'شراء مباشر', buy_wholesale: 'طلب الجملة', unit_retail: '/قطعة', unit_wholesale: '/طن' },
+    en: { search: 'Search for luxury products...', all: 'All', food: 'Food', build: 'Building', beauty: 'Beauty', cloth: 'Clothing', add_cart: 'Cart', checkout: 'Checkout', total_label: 'Total', items: 'items', toast_added: '✓ Added: ', sales: 'sales', choose_lang: 'Select Language', retail_btn: '🛒 Retail', wholesale_btn: '📦 Wholesale', buy_retail: 'Buy Now', buy_wholesale: 'Order Wholesale', unit_retail: '/piece', unit_wholesale: '/ton' },
+    fr: { search: 'Rechercher des produits de luxe...', all: 'Tous', food: 'Aliment', build: 'Bâtiment', beauty: 'Beauté', cloth: 'Vêtements', add_cart: 'Panier', checkout: 'Payer', total_label: 'Total', items: 'articles', toast_added: '✓ Ajouté: ', sales: 'ventes', choose_lang: 'Choisir la langue', retail_btn: '🛒 Détail', wholesale_btn: '📦 Gros', buy_retail: 'Acheter', buy_wholesale: 'Commander', unit_retail: '/pièce', unit_wholesale: '/tonne' },
+    sw: { search: 'Tafuta bidhaa za kifahari...', all: 'Zote', food: 'Chakula', build: 'Ujenzi', beauty: 'Urembo', cloth: 'Nguo', add_cart: 'Kikapu', checkout: 'Lipia', total_label: 'Jumla', items: 'bidhaa', toast_added: '✓ Imeongezwa: ', sales: 'mauzo', choose_lang: 'Chagua Lugha', retail_btn: '🛒 Duka', wholesale_btn: '📦 Jumla', buy_retail: 'Nunua', buy_wholesale: 'Oda', unit_retail: '/kilo', unit_wholesale: '/tani' },
+    default: { search: 'Search for luxury products...', all: 'All', food: 'Food', build: 'Building', beauty: 'Beauty', cloth: 'Clothing', add_cart: 'Cart', checkout: 'Checkout', total_label: 'Total', items: 'items', toast_added: '✓ Added: ', sales: 'sales', choose_lang: 'Select Language', retail_btn: '🛒 Retail', wholesale_btn: '📦 Wholesale', buy_retail: 'Buy Now', buy_wholesale: 'Order Wholesale', unit_retail: '/piece', unit_wholesale: '/ton' }
+};
+
+// بيانات المنتجات بدون أي إشارة للمصدر في الكود المرئي للعميل
+const products = [
+    { id: 1, cat: "food", img: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=400&q=80", 
+      retail: { price: 12, link: "https://www.aliexpress.com/wholesale?SearchText=Ethiopian+Coffee" }, 
+      wholesale: { price: 8000, link: "https://www.alibaba.com/trade/search?SearchText=Ethiopian+Coffee+Bulk" }, 
+      sales: "1.2k", 
+      name: { ar: "بن إثيوبي عضوي", en: "Organic Ethiopian Coffee", fr: "Café Éthiopien Bio", sw: "Kahawa ya Ethiopia" } 
+    },
+    { id: 2, cat: "food", img: "https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?auto=format&fit=crop&w=400&q=80", 
+      retail: { price: 15, link: "https://www.aliexpress.com/wholesale?SearchText=Medjool+Dates" }, 
+      wholesale: { price: 6000, link: "https://www.alibaba.com/trade/search?SearchText=Medjool+Dates+Bulk" }, 
+      sales: "890", 
+      name: { ar: "تمر مجدول", en: "Medjool Dates", fr: "Dattes Medjool", sw: "Tende za Medjool" } 
+    },
+    { id: 3, cat: "build", img: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=400&q=80", 
+      retail: { price: 45, link: "https://www.aliexpress.com/wholesale?SearchText=Teak+Wood+Plank" }, 
+      wholesale: { price: 12000, link: "https://www.alibaba.com/trade/search?SearchText=African+Teak+Wood" }, 
+      sales: "320", 
+      name: { ar: "خشب التيك الأفريقي", en: "African Teak Wood", fr: "Bois de Teck Africain", sw: "Mbao ya Teak" } 
+    },
+    { id: 4, cat: "build", img: "https://images.unsplash.com/photo-1581094472845-0f1c2b5e29ca?auto=format&fit=crop&w=400&q=80", 
+      retail: { price: 8, link: "https://www.aliexpress.com/wholesale?SearchText=Portland+Cement+Bag" }, 
+      wholesale: { price: 4000, link: "https://www.alibaba.com/trade/search?SearchText=Portland+Cement" }, 
+      sales: "450", 
+      name: { ar: "أسمنت بورتلاندي", en: "Portland Cement", fr: "Ciment Portland", sw: "Saraji ya Portland" } 
+    },
+    { id: 5, cat: "beauty", img: "https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=400&q=80", 
+      retail: { price: 25, link: "https://www.aliexpress.com/wholesale?SearchText=Raw+Shea+Butter" }, 
+      wholesale: { price: 5000, link: "https://www.alibaba.com/trade/search?SearchText=Raw+Shea+Butter" }, 
+      sales: "2.1k", 
+      name: { ar: "زيت شيا خام", en: "Raw Shea Butter", fr: "Beurre de Karité Brut", sw: "Siagi ya Karite" } 
+    },
+    { id: 6, cat: "beauty", img: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=400&q=80", 
+      retail: { price: 30, link: "https://www.aliexpress.com/wholesale?SearchText=Rose+Perfume" }, 
+      wholesale: { price: 7000, link: "https://www.alibaba.com/trade/search?SearchText=Rose+Perfume+Oil" }, 
+      sales: "1.5k", 
+      name: { ar: "عطر الورد المغربي", en: "Moroccan Rose Perfume", fr: "Parfum de Rose Marocain", sw: "Manukato ya Waridi" } 
+    },
+    { id: 7, cat: "cloth", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=400&q=80", 
+      retail: { price: 35, link: "https://www.aliexpress.com/wholesale?SearchText=Kente+Fabric" }, 
+      wholesale: { price: 9000, link: "https://www.alibaba.com/trade/search?SearchText=Kente+Fabric" }, 
+      sales: "600", 
+      name: { ar: "قماش كينتي غاني", en: "Ghanaian Kente Fabric", fr: "Tissu Kente Ghanéen", sw: "Kitambaa cha Kente" } 
+    },
+    { id: 8, cat: "cloth", img: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=400&q=80", 
+      retail: { price: 20, link: "https://www.aliexpress.com/wholesale?SearchText=Traditional+Shirt" }, 
+      wholesale: { price: 4000, link: "https://www.alibaba.com/trade/search?SearchText=Traditional+African+Shirt" }, 
+      sales: "980", 
+      name: { ar: "قميص رجالي تقليدي", en: "Traditional Men's Shirt", fr: "Chemise Traditionnelle Homme", sw: "Shati ya Jadi" } 
+    }
+];
+
+function openLangModal() {
+    let modal = document.getElementById('lang-modal');
+    let list = document.getElementById('lang-list-container');
+    list.innerHTML = '';
+    availableLangs.forEach(lang => {
+        let div = document.createElement('div');
+        div.className = `lang-item ${currentLang === lang.code ? 'active' : ''}`;
+        div.innerHTML = `<span class="flag">${lang.flag}</span> <span class="name">${lang.name}</span>`;
+        div.onclick = function() { changeLang(lang.code); };
+        list.appendChild(div);
+    });
+    document.getElementById('modal-title').innerText = getTrans().choose_lang;
+    modal.classList.add('active');
+}
+
+function closeLangModal(event) {
+    if(event) event.stopPropagation();
+    document.getElementById('lang-modal').classList.remove('active');
+}
+
+function getTrans() { return translations[currentLang] || translations.default; }
+
+function changeLang(langCode) {
+    currentLang = langCode;
+    let langData = availableLangs.find(l => l.code === langCode);
+    document.body.dir = langData.dir;
+    document.body.style.fontFamily = langData.font;
+    document.getElementById('current-lang-name').innerText = langData.name;
+    let t = getTrans();
+    document.getElementById('search-input').placeholder = t.search;
+    document.getElementById('checkout-btn').innerText = t.checkout;
+    document.getElementById('retail-mode-btn').innerText = t.retail_btn;
+    document.getElementById('wholesale-mode-btn').innerText = t.wholesale_btn;
+    document.querySelectorAll('.cat-btn').forEach(b => {
+        let key = b.getAttribute('data-key');
+        b.innerText = t[key];
+    });
+    let activeCat = document.querySelector('.cat-btn.active').getAttribute('data-key');
+    filterCategory(activeCat, document.querySelector('.cat-btn.active'));
+    updateCheckoutBarText();
+    closeLangModal();
+}
+
+function switchMode(mode, btn) {
+    currentMode = mode;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    cartItems = [];
+    document.getElementById("cart-count").style.display = 'none';
+    document.getElementById("checkout-bar").style.display = "none";
+    let activeCat = document.querySelector('.cat-btn.active').getAttribute('data-key');
+    filterCategory(activeCat, document.querySelector('.cat-btn.active'));
+}
+
+function filterCategory(category, btn) {
+    let btns = document.querySelectorAll('.cat-btn');
+    btns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    let grid = document.getElementById('product-grid');
+    grid.innerHTML = ''; 
+    let filteredProducts = category === 'all' ? products : products.filter(p => p.cat === category);
+    let t = getTrans();
+
+    filteredProducts.forEach(p => {
+        let prodName = p.name[currentLang] || p.name.en;
+        let priceData = p[currentMode];
+        // استخدام نص محايد لا يكشف عن المورد
+        let externalText = currentMode === 'retail' ? t.buy_retail : t.buy_wholesale;
+        let unitText = currentMode === 'retail' ? t.unit_retail : t.unit_wholesale;
+        
+        grid.innerHTML += `
+            <div class="product-card">
+                <img src="${p.img}" alt="${prodName}" class="product-img">
+                <div class="product-info">
+                    <h3>${prodName}</h3>
+                    <div class="price">$${priceData.price.toLocaleString()} <span class="unit">${unitText}</span></div>
+                    <div class="sales">🔥 ${p.sales} ${t.sales}</div>
+                    <div class="btn-group">
+                        <button class="add-cart-btn" onclick="addToCart('${prodName}', ${priceData.price})">${t.add_cart}</button>
+                        <a href="${priceData.link}" target="_blank" class="external-btn">🔗 ${externalText}</a>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+}
+
+filterCategory('all', document.querySelector('.cat-btn'));
+
+let cartItems = [];
+function addToCart(name, price) {
+    cartItems.push({ name: name, price: price });
+    let totalCount = cartItems.length;
+    document.getElementById("cart-count").innerText = totalCount;
+    document.getElementById("cart-count").style.display = 'flex';
+    document.getElementById("total-items").innerText = totalCount;
+    let totalPrice = 0;
+    for(let i = 0; i < cartItems.length; i++) { totalPrice += cartItems[i].price; }
+    document.getElementById("total-price").innerText = totalPrice.toLocaleString();
+    let toast = document.getElementById("toast");
+    toast.innerText = getTrans().toast_added + name;
+    toast.style.display = "block";
+    setTimeout(function(){ toast.style.display = "none"; }, 1500);
+    document.getElementById("checkout-bar").style.display = "flex";
+    updateCheckoutBarText();
+}
+
+function updateCheckoutBarText() {
+    let itemsCount = cartItems.length;
+    let t = getTrans();
+    document.getElementById("total-label").innerHTML = `${t.total_label} (<span id="total-items">${itemsCount}</span> ${t.items})`;
+}
+
+function goToCheckout() {
+    let total = document.getElementById("total-price").innerText;
+    alert("Redirecting to secure payment (Flutterwave) for: $" + total);
+}
+</script>
+</body>
+</html>
